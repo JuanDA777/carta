@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corazoncito</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="petals-container"></div>
+
+    <main class="card">
+        <div class="heart-container">
+            <div class="heart"></div>
+        </div>
+        
+        <h1 class="title">Para mi Corazoncito </h1>
+        <p class="subtitle">Mi persona favorita en este mundo</p>
+
+        <div class="message-area" id="main-message">
+            "Te has convertido en mi persona favorita en este mundo, la que me da mucha paz en cada abrazo, en cada besito, en como me siento cuando estoy a tu lado"
+        </div>
+
+        <button class="magic-btn" onclick="changeMessage()">Presiona aqui ❤️</button>
+
+        <footer class="signature">
+            Con todo mi amor, <br>
+            <span class="name">De: Juan Diego</span>
+            <br>
+            <span class="name">Para: Katherin</span>
+        </footer>
+    </main>
+
+    <script>
+        // Lógica para los pétalos flotantes
+        function createPetal() {
+            const container = document.getElementById('petals-container');
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            
+            container.appendChild(petal);
+            setTimeout(() => petal.remove(), 5000);
+        }
+        setInterval(createPetal, 300);
+
+        // Mensajes que cambian
+        const messages = [
+            "Eres lo primero que pienso al depertar.",
+            "Mi vidaaaaaaaaa",
+            "Mi cieloooooooo",
+            "Mi todooooooooo",
+            "Te amoo muchisimo",
+            "Si lees esto, solo recuerda que siempre siempre estaré para ti cuando me necesites, en las buenas y en las malas, cuando cumplamos nuestras metas, cuando aveces creas que te vas a quedar sola... solo recuerda que si estoy aqui es para amarte toda la vida. "
+        ];
+
+        function changeMessage() {
+            const display = document.getElementById('main-message');
+            display.style.opacity = 0;
+            setTimeout(() => {
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                display.innerText = randomMsg;
+                display.style.opacity = 1;
+            }, 300);
+        }
+    </script>
+</body>
+</html>
